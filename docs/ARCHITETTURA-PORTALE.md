@@ -19,4 +19,4 @@ Questa è una base di progetto, NON un portale operativo. Non sono ancora implem
 Il frontend potrà usare esclusivamente URL Supabase e publishable key. Secret/service-role key solo in funzioni server-side protette; mai nel browser, in file `VITE_*` o nel repository.
 
 ## Pubblicazione
-GitHub Pages continua a pubblicare la root del repository come sito pubblico. La cartella `portale/` contiene una landing informativa; l’app React va compilata e pubblicata su hosting adatto separato (es. sottodominio dedicato da decidere), non è resa privata da GitHub Pages.
+GitHub Pages continua a pubblicare la root del repository come sito pubblico. La demo React viene compilata dal workflow e pubblicata in `portale/demo/` su GitHub Pages. È una demo pubblica, non privata. La futura versione operativa con dati reali dovrà usare autenticazione e backend protetti; GitHub Pages da solo non protegge un'applicazione.
