@@ -1,4 +1,3 @@
-```yaml
 name: Creazione e distribuzione di Arcadia UNICT
 
 on:
@@ -63,4 +62,3 @@ jobs:
       - name: Pubblica su GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-```
