@@ -54,3 +54,6 @@ La cartella `portale/app` contiene una demo React con dati esclusivamente fittiz
 Per attivare il deploy automatico: carica il progetto nel repository, poi apri **Settings → Pages** e imposta **Source: GitHub Actions**. Il workflow `.github/workflows/deploy-pages.yml` assembla prima il sito pubblico e poi inserisce la demo sotto `portale/demo/`, evitando di sovrascrivere la homepage. Il workflow presuppone che il branch principale si chiami `main`.
 
 URL previsto della demo: `https://arcadiaunict.github.io/arcadia-unict/portale/demo/`.
+
+## Backend proprietario
+La cartella `backend/` contiene API Node.js/Express e migrazioni PostgreSQL. Consulta `backend/README.md` e `docker-compose.yml`. GitHub Pages continua a pubblicare solo il frontend e non ospita il backend.
