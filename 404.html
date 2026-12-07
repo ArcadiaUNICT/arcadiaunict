@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#003B80">
+    <title>Pagina non trovata | Arcadia UNICT</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .error-page { min-height: calc(100vh - 90px); display:grid; place-items:center; padding:60px 24px; text-align:center; background:var(--light); }
+        .error-content { max-width:680px; }
+        .error-code { color:var(--red); font-size:clamp(5rem,16vw,9rem); font-weight:800; line-height:1; letter-spacing:-.06em; }
+        .error-content h1 { color:var(--blue); font-size:clamp(1.8rem,5vw,2.8rem); margin:18px 0 12px; }
+        .error-content p { color:var(--gray); margin-bottom:28px; }
+        .error-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+        .error-actions a { display:inline-block; padding:12px 22px; border-radius:999px; font-weight:700; }
+        .error-primary { background:var(--blue); color:white; }
+        .error-secondary { border:1px solid var(--border); background:white; color:var(--blue); }
+    </style>
+</head>
+<body>
+    <main class="error-page">
+        <div class="error-content">
+            <p class="error-code" aria-hidden="true">404</p>
+            <h1>Questa pagina non esiste.</h1>
+            <p>Il contenuto che stai cercando potrebbe essere stato spostato o l'indirizzo potrebbe essere errato.</p>
+            <div class="error-actions">
+                <a class="error-primary" href="./">Torna alla home</a>
+                <a class="error-secondary" href="./#contatti">Contatta Arcadia</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
