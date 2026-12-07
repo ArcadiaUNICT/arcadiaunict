@@ -1,23 +1,27 @@
-# Arcadia UNICT — progetto unificato v1
+# Arcadia UNICT — progetto unificato
 
-Il sito pubblico esistente è mantenuto alla root per non interrompere GitHub Pages. In questo stesso repository sono aggiunte le basi del portale interno e la cartella Supabase.
+Il repository contiene il sito pubblico, la demo frontend del portale e il backend proprietario dell'associazione.
 
-## Contenuto
+## Struttura
 - Sito pubblico: `index.html`, `pages/`, `css/`, `js/`, `images/`, `data/`.
 - Area riservata informativa: `portale/index.html`.
-- App React/Vite: `portale/app/`.
-- Database: `supabase/migrations/`.
+- Frontend React/Vite: `portale/app/`.
+- Backend proprietario Node.js/Express: `backend/`.
+- Database PostgreSQL e migrazioni: `backend/migrations/`.
 - Architettura: `docs/ARCHITETTURA-PORTALE.md`.
 
-## Sito pubblico
-La root resta compatibile con la pubblicazione GitHub Pages già in uso. Il menu contiene il collegamento “Area riservata”, che per ora apre una pagina informativa e non un login.
-
-## App portale
+## Avvio frontend
 ```bash
 cd portale/app
 npm install
 npm run dev
 ```
 
-## Stato
-Questa versione integra la struttura e il prototipo tecnico. Il portale NON è ancora operativo: niente login, account attivabili, inviti o approvazioni reali. Prima di usarlo occorre configurare Supabase, completare policy RLS e funzioni server-side, testare ogni ruolo e scegliere hosting/dominio del portale.
+## Backend proprietario
+Consulta `backend/README.md` per configurazione delle variabili d'ambiente, database PostgreSQL, migrazioni e avvio dell'API.
+
+## Pubblicazione
+Il workflow `.github/workflows/deploy-pages.yml` pubblica il sito statico e la demo frontend su GitHub Pages. GitHub Pages non esegue il backend: per rendere operativo il portale occorre distribuire `backend/` e PostgreSQL su un server applicativo.
+
+## Nota sullo stato
+La demo frontend e il backend sono componenti distinti. Prima di usare il portale in produzione, configurare il server e il database, eseguire le migrazioni e verificare login, ruoli, autorizzazioni, cookie HTTPS, backup e ripristino.
