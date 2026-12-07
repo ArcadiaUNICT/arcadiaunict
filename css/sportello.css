@@ -1,0 +1,318 @@
+/* =================================
+   ARCADIA UNICT - SPORTELLO
+================================= */
+
+:root {
+    --red: #E30613;
+    --blue: #003B80;
+    --gold: #F5B900;
+    --light: #F5F7FA;
+    --dark: #252525;
+    --gray: #687386;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 15px 6%;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+header nav > a:last-child {
+    color: var(--blue);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero {
+    background: linear-gradient(120deg, #002653, #003B80);
+    color: white;
+    padding: 100px 8%;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    color: #E3EAF5;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--red);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.container h2 {
+    color: var(--blue);
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 4px solid var(--red);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.service-card h3 {
+    color: var(--blue);
+}
+
+.service-card p {
+    color: var(--gray);
+}
+
+#richieste {
+    background: var(--light);
+    max-width: none;
+    padding-left: max(calc((100% - 1100px) / 2), 25px);
+    padding-right: max(calc((100% - 1100px) / 2), 25px);
+}
+
+footer {
+    background: #002653;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 650px) {
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 25px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 55px 22px;
+    }
+
+    .container h2 {
+        font-size: 27px;
+    }
+
+}
+
+/* =================================
+   MODULO ASSISTENZA ARCADIA
+================================= */
+
+.request-section {
+    background: #F5F7FA;
+    padding: 90px 25px;
+}
+
+.request-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 55px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+
+.request-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.request-heading h2 {
+    color: #003B80;
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.request-heading p {
+    color: #687386;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    color: #003B80;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #DCE1E8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #003B80;
+    box-shadow: 0 0 0 3px rgba(0,59,128,0.08);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.privacy-box {
+    margin: 20px 0 30px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #687386;
+    font-size: 14px;
+}
+
+.checkbox-label input {
+    margin-top: 5px;
+    accent-color: #003B80;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: #E30613;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    background: #003B80;
+    transform: translateY(-2px);
+}
+
+#form-message {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* VERSIONE MOBILE */
+
+@media (max-width: 650px) {
+
+    .request-container {
+        padding: 30px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .request-heading h2 {
+        font-size: 28px;
+    }
+
+}
+
+/* ACCESSIBILITÀ E RIFINITURE RESPONSIVE */
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #F5B900;
+    outline-offset: 3px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #687386;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    min-width: 0;
+}
+
+#form-message:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

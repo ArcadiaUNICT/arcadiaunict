@@ -1,0 +1,1492 @@
+/* =====================================================
+   ARCADIA UNICT
+   FOGLIO DI STILE PRINCIPALE
+   ===================================================== */
+
+
+/* =====================================================
+   1. VARIABILI E RESET
+   ===================================================== */
+
+:root {
+    --red: #E30613;
+    --blue: #003B80;
+    --blue-dark: #002653;
+    --gold: #F5B900;
+
+    --white: #FFFFFF;
+    --light: #F5F7FA;
+    --dark: #172033;
+    --gray: #687386;
+    --border: #E5E9F0;
+
+    --shadow: 0 12px 35px rgba(0, 38, 83, 0.08);
+    --shadow-hover: 0 18px 45px rgba(0, 38, 83, 0.14);
+
+    --radius: 16px;
+    --radius-large: 24px;
+
+    --container: 1250px;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+button {
+    font: inherit;
+}
+
+
+ul {
+    list-style: none;
+}
+
+
+.container {
+    width: min(100% - 60px, var(--container));
+    margin-inline: auto;
+}
+
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   2. HEADER E NAVIGAZIONE
+   ===================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.05);
+}
+
+
+.navbar {
+    max-width: var(--container);
+    min-height: 90px;
+
+    margin: auto;
+    padding: 12px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+
+.brand img {
+    width: 78px;
+    height: auto;
+    object-fit: contain;
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 23px;
+}
+
+
+.nav-links a {
+    position: relative;
+
+    color: var(--blue-dark);
+    font-size: 0.91rem;
+    font-weight: 600;
+
+    transition: color 0.25s ease;
+}
+
+
+.nav-links a:not(.nav-button)::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--red);
+    transition: width 0.25s ease;
+}
+
+
+.nav-links a:hover {
+    color: var(--red);
+}
+
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+.nav-links .nav-button {
+    padding: 11px 19px;
+
+    color: var(--white);
+    background: var(--red);
+
+    border-radius: 30px;
+    transition: all 0.25s ease;
+}
+
+
+.nav-links .nav-button:hover {
+    color: var(--white);
+    background: var(--blue);
+    transform: translateY(-2px);
+}
+
+
+.menu-toggle {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: var(--blue);
+    font-size: 1.8rem;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   3. PULSANTI
+   ===================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 14px 25px;
+
+    border-radius: 35px;
+    border: 2px solid transparent;
+
+    font-weight: 700;
+    font-size: 0.95rem;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+
+.btn-primary {
+    color: var(--white);
+    background: var(--red);
+}
+
+
+.btn-primary:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+
+.btn-outline {
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.8);
+    background: transparent;
+}
+
+
+.btn-outline:hover {
+    color: var(--blue);
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+
+.btn-light {
+    color: var(--red);
+    background: var(--white);
+}
+
+
+.btn-light:hover {
+    color: var(--blue);
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   4. HERO
+   ===================================================== */
+
+.hero {
+    position: relative;
+    min-height: 650px;
+
+    padding: 110px 30px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    color: var(--white);
+    background: linear-gradient(
+        125deg,
+        var(--blue-dark),
+        var(--blue)
+    );
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: var(--container);
+
+    margin: auto;
+}
+
+
+.hero-label {
+    display: inline-block;
+
+    margin-bottom: 25px;
+    padding: 8px 17px;
+
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+.hero h1 {
+    max-width: 850px;
+
+    margin-bottom: 25px;
+
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    line-height: 1.12;
+    font-weight: 800;
+}
+
+
+.hero p {
+    max-width: 650px;
+
+    margin-bottom: 35px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.15rem;
+}
+
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+.decoration-circle {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -120px;
+    bottom: -180px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+}
+
+
+.decoration-circle::before,
+.decoration-circle::after {
+    content: "";
+
+    position: absolute;
+    inset: 45px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+}
+
+
+.decoration-circle::after {
+    inset: 90px;
+}
+
+
+/* =====================================================
+   5. SEZIONI GENERALI
+   ===================================================== */
+
+.section {
+    padding: 100px 30px;
+    scroll-margin-top: 90px;
+}
+
+
+.section-heading {
+    max-width: 760px;
+
+    margin: 0 auto 55px;
+
+    text-align: center;
+}
+
+
+.eyebrow {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: var(--red);
+
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+.section-heading h2 {
+    color: var(--blue-dark);
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+
+.section-heading p {
+    margin-top: 20px;
+
+    color: var(--gray);
+    font-size: 1.05rem;
+}
+
+
+.heading-line {
+    width: 65px;
+    height: 4px;
+
+    margin: 20px auto;
+
+    background: var(--red);
+    border-radius: 5px;
+}
+
+
+/* =====================================================
+   6. CHI SIAMO
+   ===================================================== */
+
+.about {
+    max-width: var(--container);
+
+    margin: auto;
+    padding: 100px 30px;
+}
+
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 65px;
+}
+
+
+.about-text h2 {
+    margin-bottom: 25px;
+
+    color: var(--blue-dark);
+
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+
+.about-text p {
+    margin-bottom: 18px;
+    color: var(--gray);
+}
+
+
+.about-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    margin-top: 30px;
+    padding: 22px;
+
+    background: var(--light);
+    border-left: 4px solid var(--red);
+
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+
+.highlight-symbol {
+    color: var(--red);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+
+.about-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+
+.value-card {
+    min-height: 170px;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+.value-card h3 {
+    margin-bottom: 8px;
+    color: var(--blue);
+    font-size: 1.15rem;
+}
+
+
+.value-card p {
+    color: var(--gray);
+    font-size: 0.92rem;
+}
+
+
+/* =====================================================
+   7. SERVIZI
+   ===================================================== */
+
+.services {
+    background: var(--light);
+}
+
+
+.service-grid {
+    max-width: var(--container);
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+.service-card {
+    padding: 35px 28px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+}
+
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+.service-icon {
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--red);
+    background: rgba(227, 6, 19, 0.08);
+
+    border-radius: 15px;
+
+    font-size: 1.8rem;
+}
+
+
+.service-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--blue-dark);
+    font-size: 1.2rem;
+}
+
+
+.service-card p {
+    color: var(--gray);
+    font-size: 0.96rem;
+}
+
+
+/* =====================================================
+   8. SPORTELLO
+   ===================================================== */
+
+#sportello {
+    background: var(--white);
+}
+
+
+#sportello .section-heading {
+    max-width: 850px;
+}
+
+
+#sportello a {
+    transition: all 0.25s ease;
+}
+
+
+/* =====================================================
+   9. NEWS
+   ===================================================== */
+
+.news {
+    background: var(--light);
+}
+
+
+.news-grid {
+    max-width: var(--container);
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+.news-grid > p {
+    grid-column: 1 / -1;
+
+    padding: 30px;
+
+    color: var(--gray);
+    text-align: center;
+}
+
+
+.news-card {
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+}
+
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+.news-date {
+    margin-bottom: 12px;
+
+    color: var(--red);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+
+.news-category {
+    align-self: flex-start;
+
+    margin-bottom: 15px;
+    padding: 5px 12px;
+
+    color: var(--blue);
+    background: rgba(0, 59, 128, 0.08);
+
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+.news-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--blue-dark);
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+
+.news-card p {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+
+/* =====================================================
+   10. EVENTI
+   ===================================================== */
+
+.events-section {
+    background: var(--white);
+}
+
+
+.events-container {
+    max-width: 1050px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+
+.event-card {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+
+    padding: 25px;
+
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: all 0.3s ease;
+}
+
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+
+.event-date {
+    min-width: 75px;
+
+    padding: 15px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--white);
+    background: var(--blue);
+
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+
+.event-date strong {
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+
+.event-date span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+
+.event-content {
+    flex: 1;
+}
+
+
+.event-category {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: var(--red);
+
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+
+.event-content h3 {
+    margin-bottom: 8px;
+
+    color: var(--blue-dark);
+    font-size: 1.15rem;
+}
+
+
+.event-content p {
+    color: var(--gray);
+    font-size: 0.93rem;
+}
+
+
+.event-status {
+    display: inline-block;
+
+    margin-top: 13px;
+    padding: 5px 12px;
+
+    color: var(--blue);
+    background: rgba(0, 59, 128, 0.08);
+
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   11. CONVENZIONI
+   ===================================================== */
+
+.conventions {
+    background: var(--light);
+}
+
+
+.convention-categories {
+    max-width: var(--container);
+
+    margin: 0 auto 45px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+.convention-category {
+    padding: 10px 20px;
+
+    color: var(--blue);
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+
+.convention-list-heading {
+    max-width: var(--container);
+
+    margin: 0 auto 25px;
+
+    color: var(--blue-dark);
+    font-size: 1.5rem;
+}
+
+
+.convention-grid {
+    max-width: var(--container);
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+.convention-card {
+    padding: 30px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+}
+
+
+.convention-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+.convention-card-icon {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--red);
+    background: rgba(227, 6, 19, 0.08);
+
+    border-radius: 14px;
+
+    font-size: 1.7rem;
+}
+
+
+.convention-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--blue-dark);
+    font-size: 1.2rem;
+}
+
+
+.convention-card p {
+    color: var(--gray);
+    font-size: 0.94rem;
+}
+
+
+.convention-badge {
+    display: inline-block;
+
+    margin-top: 17px;
+    padding: 6px 12px;
+
+    color: var(--blue);
+    background: rgba(0, 59, 128, 0.08);
+
+    border-radius: 20px;
+
+    font-size: 0.77rem;
+    font-weight: 700;
+}
+
+
+.convention-more {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: var(--red);
+    font-weight: 700;
+}
+
+
+.convention-proposal {
+    max-width: 850px;
+
+    margin: 55px auto 0;
+    padding: 35px;
+
+    background: var(--blue-dark);
+    border-radius: var(--radius-large);
+
+    color: var(--white);
+    text-align: center;
+}
+
+
+.convention-proposal h3 {
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+
+.convention-proposal p {
+    margin-bottom: 22px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* =====================================================
+   12. CONTATTI
+   ===================================================== */
+
+.contact {
+    padding: 100px 30px;
+
+    color: var(--white);
+    background: linear-gradient(
+        120deg,
+        var(--red),
+        #B8000A
+    );
+}
+
+
+.contact-content {
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.contact .eyebrow {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+.contact h2 {
+    margin-bottom: 22px;
+
+    color: var(--white);
+
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+}
+
+
+.contact p {
+    max-width: 650px;
+
+    margin: 0 auto 30px;
+
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+}
+
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+
+/* =====================================================
+   13. FOOTER
+   ===================================================== */
+
+.footer {
+    padding: 65px 30px 25px;
+
+    color: var(--white);
+    background: var(--blue-dark);
+}
+
+
+.footer-content {
+    max-width: var(--container);
+
+    margin: auto;
+    padding-bottom: 45px;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 50px;
+}
+
+
+.footer-brand h3 {
+    margin-bottom: 15px;
+
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+
+.footer-brand p {
+    max-width: 350px;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.93rem;
+}
+
+
+.footer-links h4,
+.footer-info h4 {
+    margin-bottom: 18px;
+
+    color: var(--white);
+    font-size: 1.05rem;
+}
+
+
+.footer-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.footer-links a,
+.footer-info a {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+
+    transition: color 0.2s ease;
+}
+
+
+.footer-links a:hover,
+.footer-info a:hover {
+    color: var(--gold);
+}
+
+
+.footer-contact-link {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+
+.footer-note {
+    margin-top: 15px;
+
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82rem;
+}
+
+
+.footer-bottom {
+    max-width: var(--container);
+
+    margin: auto;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: rgba(255, 255, 255, 0.6);
+
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+
+/* =====================================================
+   14. ANIMAZIONI
+   ===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   15. RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 0.84rem;
+    }
+
+    .service-grid,
+    .news-grid,
+    .convention-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 35px;
+    }
+
+}
+
+
+/* =====================================================
+   16. RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 10px 22px;
+    }
+
+    .brand img {
+        width: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        padding: 20px 25px 25px;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+
+        background: var(--white);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 5px 0;
+        font-size: 0.95rem;
+    }
+
+    .nav-links .nav-button {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 85px 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 10vw, 3.8rem);
+    }
+
+    .section {
+        padding: 75px 22px;
+    }
+
+    .about {
+        padding: 75px 22px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .news-grid,
+    .events-container,
+    .convention-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-values {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .contact {
+        padding: 75px 22px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 530px;
+        padding: 75px 22px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .event-card {
+        flex-direction: column;
+    }
+
+    .event-date {
+        width: 100%;
+        min-height: 75px;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-buttons .btn {
+        width: 100%;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .convention-proposal {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* =====================================================
+   17. ACCESSIBILITÀ
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+/* CANALI SOCIAL UFFICIALI */
+.social-links,
+.footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-links {
+    margin-top: 28px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    color: var(--blue-dark);
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.footer-social-links {
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.footer-social-links a {
+    color: rgba(255,255,255,.8);
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-social-links a:hover,
+.footer-social-links a:focus-visible {
+    color: var(--gold);
+}
+
+.sportello-social {
+    text-align: center;
+}
+
+.sportello-social .social-links a {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+.sportello-social .social-links a:hover,
+.sportello-social .social-links a:focus-visible {
+    color: #fff;
+    background: var(--blue);
+}
+
+/* Pulsanti uniformi nelle pagine secondarie */
+.header .navbar > .btn,
+.header nav > .btn,
+header nav > a.btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .social-links a { flex: 1 1 125px; }
+    .footer-social-links { gap: 12px; }
+}

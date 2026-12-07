@@ -1,0 +1,11 @@
+# Esempio Netlify: copiare il contenuto in un file chiamato _headers
+# nella directory pubblicata dal sito. Verificare prima con il deploy di prova.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; upgrade-insecure-requests
+
+# HSTS da aggiungere solo dopo verifica completa HTTPS:
+# Strict-Transport-Security: max-age=300
