@@ -1,19 +1,17 @@
-# Portale Arcadia UNICT — anteprima v2
+# Frontend portale Arcadia UNICT
 
-Questa è una demo front-end pubblica con dati fittizi. Include navigazione, panoramica, elenco membri, filtro e ricerca delle richieste, approvazione/rifiuto dimostrativi e impostazioni indicative.
+Il portale è una SPA statica pubblicata su GitHub Pages; i dati e l'autenticazione sono serviti dal backend Node.js/Express e PostgreSQL.
 
-## Avvio locale
-```bash
-npm install
-npm run dev
-```
+## Configurazione API
+Impostare `VITE_API_BASE_URL` in fase di build con l'origine HTTPS dell'API (senza `/api` finale). Per esempio `https://api.arcadiaunict.it`. L'API deve consentire CORS con credenziali dall'origine esatta di GitHub Pages e utilizzare cookie `Secure`, `HttpOnly`, `SameSite=None`. I browser possono limitare cookie cross-site: in produzione è preferibile pubblicare API e Pages sotto un dominio personalizzato condiviso, con proxy `/api` sulla stessa origine.
 
-## Build
-```bash
-npm run build
-```
+Se l'URL non è configurato, il frontend usa la stessa origine e tenta `/api`.
 
-La build viene pubblicata dal workflow nella cartella `/portale/demo/` della GitHub Pages.
+## Funzioni collegate
+- Login e sessione server-side.
+- Ruolo `super_admin` verificato dal backend.
+- Elenco utenti e attivazione/disattivazione account (il Super Admin è protetto).
+- Coda approvazioni e decisioni registrate.
+- Registro attività amministrative.
 
-## Limiti di sicurezza
-Non contiene login reale, backend, database collegato, autorizzazioni server-side o persistenza. Le azioni cambiano solo lo stato React nel browser e si perdono al ricaricamento. I dati sono fittizi: non inserire informazioni personali. Prima dell'uso reale vanno completati autenticazione, policy RLS, funzioni server-side di approvazione, audit e test di sicurezza.
+Non esistono credenziali predefinite. Creare il primo Super Admin tramite lo script backend dopo aver configurato database e migrazioni.

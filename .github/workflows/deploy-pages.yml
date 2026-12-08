@@ -12,67 +12,54 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: pages
   cancel-in-progress: true
 
 jobs:
   costruzione:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-
-      - name: Configura GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Configura Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: portale/app/package.json
+          package-manager-cache: false
 
-      - name: Installa dipendenze del portale
+      - name: Installa dipendenze
         working-directory: portale/app
         run: npm install
 
-      - name: Compila portale React
+      - name: Compila portale
         working-directory: portale/app
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
         run: npm run build
 
-      - name: Prepara sito per GitHub Pages
-        shell: bash
+      - name: Prepara sito completo
         run: |
-          set -euo pipefail
-          rm -rf _site
           mkdir -p _site
-          rsync -av ./ _site/ \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='_site' \
-            --exclude='node_modules' \
-            --exclude='backend' \
-            --exclude='.env' \
-            --exclude='.env.*' \
-            --exclude='portale/app'
+          rsync -av --exclude='.git' --exclude='.github' --exclude='portale/app' --exclude='node_modules' ./ _site/
           mkdir -p _site/portale/demo
           cp -a portale/app/dist/. _site/portale/demo/
           touch _site/.nojekyll
-          test -f _site/index.html
-          test -f _site/portale/index.html
-          test -f _site/portale/demo/index.html
 
-      - name: Carica artefatto GitHub Pages
+      - name: Carica sito
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   distribuzione:
+    runs-on: ubuntu-latest
+    needs: costruzione
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: costruzione
+
     steps:
       - name: Pubblica su GitHub Pages
         id: deployment

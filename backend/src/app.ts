@@ -1,2 +1,26 @@
-import express from 'express';import helmet from 'helmet';import cors from 'cors';import session from 'express-session';import connectPgSimple from 'connect-pg-simple';import {rateLimit} from 'express-rate-limit';import {env} from './config/env.js';import {pool} from './config/db.js';import {authRouter} from './routes/auth.js';import {adminRouter} from './routes/admin.js';
-const app=express();app.disable('x-powered-by');app.set('trust proxy',env.NODE_ENV==='production'?1:false);app.use(helmet());app.use(cors({origin:env.APP_ORIGIN,credentials:true}));app.use(express.json({limit:'20kb'}));const PgStore=connectPgSimple(session);app.use(session({store:new PgStore({pool,tableName:'user_sessions',createTableIfMissing:false}),name:env.SESSION_COOKIE_NAME,secret:env.SESSION_SECRET,resave:false,saveUninitialized:false,rolling:true,cookie:{httpOnly:true,secure:env.COOKIE_SECURE==='true',sameSite:'lax',maxAge:8*60*60*1000,path:'/'}}));app.use('/api',rateLimit({windowMs:60000,limit:120,standardHeaders:'draft-8',legacyHeaders:false}));app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'arcadia-api'}));app.use('/api/auth',authRouter);app.use('/api/admin',adminRouter);app.use((_req,res)=>res.status(404).json({error:'Risorsa non trovata'}));app.use((err:unknown,_req:express.Request,res:express.Response,_next:express.NextFunction)=>{console.error('API error:',err instanceof Error?err.message:'unknown');res.status(500).json({error:'Errore interno del server'});});export{app};
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
+import { rateLimit } from 'express-rate-limit';
+import { env } from './config/env.js';
+import { pool } from './config/db.js';
+import { authRouter } from './routes/auth.js';
+import { adminRouter } from './routes/admin.js';
+
+const app=express();
+app.disable('x-powered-by');
+app.set('trust proxy',env.NODE_ENV==='production'?1:false);
+app.use(helmet());
+app.use(cors({origin:env.APP_ORIGIN,credentials:true,methods:['GET','POST','PATCH','OPTIONS'],allowedHeaders:['Content-Type','X-CSRF-Token']}));
+app.use(express.json({limit:'20kb'}));
+const PgStore=connectPgSimple(session);
+app.use(session({store:new PgStore({pool,tableName:'user_sessions',createTableIfMissing:false}),name:env.SESSION_COOKIE_NAME,secret:env.SESSION_SECRET,resave:false,saveUninitialized:false,rolling:true,cookie:{httpOnly:true,secure:env.COOKIE_SECURE==='true',sameSite:env.COOKIE_SECURE==='true'?'none':'lax',maxAge:8*60*60*1000,path:'/'} }));
+app.use('/api',rateLimit({windowMs:60000,limit:120,standardHeaders:'draft-8',legacyHeaders:false}));
+app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'arcadia-api'}));
+app.use('/api/auth',authRouter);
+app.use('/api/admin',adminRouter);
+app.use((_req,res)=>res.status(404).json({error:'Risorsa non trovata'}));
+app.use((err:unknown,_req:express.Request,res:express.Response,_next:express.NextFunction)=>{console.error('API error:',err instanceof Error?err.message:'unknown');res.status(500).json({error:'Errore interno del server'});});
+export {app};
