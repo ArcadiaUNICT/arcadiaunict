@@ -57,6 +57,3 @@ URL previsto della demo: `https://arcadiaunict.github.io/arcadia-unict/portale/d
 
 ## Backend proprietario
 La cartella `backend/` contiene API Node.js/Express e migrazioni PostgreSQL. Consulta `backend/README.md` e `docker-compose.yml`. GitHub Pages continua a pubblicare solo il frontend e non ospita il backend.
-
-## Backend locale Arcadia (SQLite)
-Il backend proprietario è in `backend/` e usa SQLite sul PC amministrativo. Per istruzioni di avvio, creazione del Super Admin e backup consultare `AVVIO-LOCALE-WINDOWS.md` e `backend/README.md`. I database e i backup sono esclusi da Git tramite `.gitignore` e non devono essere caricati su GitHub.

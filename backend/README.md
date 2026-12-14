@@ -1,46 +1,17 @@
-# Backend Arcadia UNICT — SQLite locale
+# Backend Arcadia UNICT — fondazione tecnica
+Node.js 24 + Express 5 + PostgreSQL 17. GitHub Pages pubblica solo il frontend: l'API e il database richiedono un server separato.
 
-Backend Express + TypeScript + SQLite, destinato all'uso locale sul PC amministrativo.
+## Avvio locale con Docker
+1. Copia `.env.example` nella root come `.env` e imposta una password PostgreSQL lunga e casuale.
+2. Copia `backend/.env.example` come `backend/.env`. Imposta `DATABASE_URL=postgres://arcadia:<PASSWORD>@db:5432/arcadiaunict`, `SESSION_SECRET` con almeno 32 caratteri casuali e `APP_ORIGIN=http://localhost:5173`.
+3. Avvia `docker compose up --build -d`.
+4. Migrazioni: `docker compose exec api node dist/scripts/migrate.js`.
+5. Crea il primo Super Admin: `docker compose exec api node dist/scripts/create-super-admin.js`.
+6. Health check: `http://localhost:4000/api/health`.
 
-## Avvio rapido Windows
+## API iniziali
+`GET /api/health`; `GET /api/auth/csrf`; `POST /api/auth/login`; `GET /api/auth/me`; `POST /api/auth/logout`; `GET /api/admin/users`; `PATCH /api/admin/users/:id/status`.
+Le richieste mutative richiedono il token CSRF restituito da `/api/auth/csrf` nell'header `x-csrf-token` e i cookie della sessione. Le password sono hashate con bcrypt; le sessioni sono conservate in PostgreSQL.
 
-1. Installa Node.js LTS (22 o superiore) e riapri PowerShell/Esplora file.
-2. Fai doppio clic su `AVVIO-WINDOWS.bat`.
-3. Lo script controlla Node/npm, crea `.env` solo se manca, genera un `SESSION_SECRET` casuale, installa le dipendenze solo se `node_modules` manca, compila e applica le migrazioni.
-4. Lascia aperta la finestra del backend.
-5. Verifica `http://127.0.0.1:4000/api/health` (deve rispondere `{"status":"ok","service":"arcadia-api","database":"sqlite"}`).
-
-Per creare il primo amministratore, esegui una sola volta `CREA-SUPER-ADMIN.bat`. Lo script rifiuta di crearne un secondo se ne esiste già uno.
-
-## Comandi manuali PowerShell
-
-Dalla cartella `backend`:
-
-```powershell
-node -v
-npm.cmd -v
-npm.cmd run setup-env
-npm.cmd ci
-npm.cmd run build
-npm.cmd run migrate
-npm.cmd run create-super-admin
-npm.cmd run dev
-```
-
-Se `npm.cmd` non viene trovato ma `node -v` funziona, il problema è nell'installazione/PATH di npm, non nel codice del progetto. Chiudi e riapri PowerShell; poi verifica `where.exe node` e `where.exe npm`. Se npm manca davvero, reinstalla Node.js LTS dal sito ufficiale mantenendo selezionata l'opzione che aggiunge Node al PATH.
-
-## Dati e sostituzione della cartella
-
-- Database: `data/arcadia.sqlite`.
-- Sessioni: `data/sessions.sqlite`.
-- Configurazione privata: `.env`.
-- Dipendenze installate: `node_modules/`.
-- Backup: `backups/`.
-
-**Prima di sostituire o eliminare la cartella `backend`, chiudi il server e copia altrove `data/`, `.env` e `backups/`.** Non sovrascrivere il database con un database vuoto. Il file `.env` esistente non viene modificato dallo script di avvio; `.env.example` è solo un modello. Se si estrae un aggiornamento sopra la cartella esistente, i file aggiuntivi come `node_modules/`, `.env` e `data/` restano presenti se non si elimina prima la cartella.
-
-Per fare un backup esegui `BACKUP-WINDOWS.bat` oppure `npm.cmd run backup`.
-
-## Rete e sicurezza
-
-Il server ascolta solo su `127.0.0.1` e non è raggiungibile da Internet o da altri dispositivi. GitHub Pages non può interrogare il `localhost` del PC amministrativo. Non esporre direttamente il PC o SQLite su Internet. `.env`, `data/`, `backups/` e `node_modules/` non vanno caricati su GitHub.
+## Stato
+Questa è la prima fondazione backend, non il portale operativo completo. Mancano ancora UI login, registrazione/inviti, workflow di approvazione iscrizioni, gestione eventi/documenti, recupero password, MFA, integrazione dashboard, test automatizzati, backup/restore verificati e hardening operativo. Non inserire dati personali reali prima del completamento e di una verifica di sicurezza. Non esporre PostgreSQL direttamente su Internet.
