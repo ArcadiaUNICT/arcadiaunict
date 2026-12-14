@@ -1,17 +1,23 @@
-# Backend Arcadia UNICT — fondazione tecnica
-Node.js 24 + Express 5 + PostgreSQL 17. GitHub Pages pubblica solo il frontend: l'API e il database richiedono un server separato.
+# Backend Arcadia UNICT — modalità locale SQLite
 
-## Avvio locale con Docker
-1. Copia `.env.example` nella root come `.env` e imposta una password PostgreSQL lunga e casuale.
-2. Copia `backend/.env.example` come `backend/.env`. Imposta `DATABASE_URL=postgres://arcadia:<PASSWORD>@db:5432/arcadiaunict`, `SESSION_SECRET` con almeno 32 caratteri casuali e `APP_ORIGIN=http://localhost:5173`.
-3. Avvia `docker compose up --build -d`.
-4. Migrazioni: `docker compose exec api node dist/scripts/migrate.js`.
-5. Crea il primo Super Admin: `docker compose exec api node dist/scripts/create-super-admin.js`.
-6. Health check: `http://localhost:4000/api/health`.
+Il backend attuale usa **SQLite locale** (`better-sqlite3`) e non richiede PostgreSQL, Supabase o altri servizi esterni. È pensato per sviluppo e prove sul computer locale.
 
-## API iniziali
-`GET /api/health`; `GET /api/auth/csrf`; `POST /api/auth/login`; `GET /api/auth/me`; `POST /api/auth/logout`; `GET /api/admin/users`; `PATCH /api/admin/users/:id/status`.
-Le richieste mutative richiedono il token CSRF restituito da `/api/auth/csrf` nell'header `x-csrf-token` e i cookie della sessione. Le password sono hashate con bcrypt; le sessioni sono conservate in PostgreSQL.
+## Avvio su Windows
 
-## Stato
-Questa è la prima fondazione backend, non il portale operativo completo. Mancano ancora UI login, registrazione/inviti, workflow di approvazione iscrizioni, gestione eventi/documenti, recupero password, MFA, integrazione dashboard, test automatizzati, backup/restore verificati e hardening operativo. Non inserire dati personali reali prima del completamento e di una verifica di sicurezza. Non esporre PostgreSQL direttamente su Internet.
+1. Apri PowerShell nella cartella `backend`.
+2. Se manca `backend/.env`, copia `.env.example` in `.env` e imposta `SESSION_SECRET` con almeno 32 caratteri casuali.
+3. Installa le dipendenze: `npm.cmd install`.
+4. Compila: `npm.cmd run build`.
+5. Inizializza il database: `npm.cmd run migrate`.
+6. Avvia l'API: `npm.cmd run dev`.
+7. Verifica: apri `http://127.0.0.1:4000/api/health`.
+
+Per creare il primo amministratore, apri un secondo PowerShell nella cartella `backend` ed esegui `npm.cmd run create-super-admin`.
+
+## Configurazione
+
+Le variabili sono documentate in `.env.example`. `DATABASE_PATH` indica il file SQLite; `BACKUP_DIR` la cartella dei backup; `APP_ORIGIN` deve corrispondere all'origine del frontend durante lo sviluppo locale.
+
+## Importante: GitHub Pages
+
+GitHub Pages può pubblicare il **frontend statico**, ma non esegue Node.js/Express e non ospita un database SQLite persistente. Quindi questa API locale non diventa online caricando la cartella su GitHub Pages. Per avere login, ruoli, sessioni e dati condivisi online servirà in futuro un server backend sempre attivo e uno storage persistente. Fino a quel momento non inserire dati personali reali e considera l'autenticazione solo in ambiente locale.
