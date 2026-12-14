@@ -1,6 +1,23 @@
+# Dipendenze e build
 node_modules/
-dist/
+**/node_modules/
+backend/dist/
+portale/app/dist/
+
+# Configurazioni e dati privati (MAI pubblicare su GitHub)
 .env
 .env.*
 !.env.example
+backend/data/
+backend/backups/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Sistema operativo/editor
 .DS_Store
+Thumbs.db
+.vscode/
