@@ -8,31 +8,31 @@ import { env } from '../config/env.js';
 import { requireAuth, requireCsrf } from '../middleware/auth.js';
 import type { Role } from '../types.js';
 
-interface UserRow {
-  id: string;
-  email: string;
-  password_hash: string;
-  full_name: string;
-}
-
-interface MembershipRow {
-  role: Role;
-  active: boolean | number;
-}
-
 export const authRouter = Router();
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 8,
   standardHeaders: 'draft-8',
-  legacyHeaders: false
+  legacyHeaders: false,
 });
 
 const schema = z.object({
   email: z.string().email().max(254),
-  password: z.string().min(1).max(200)
+  password: z.string().min(1).max(200),
 });
+
+type LoginUserRow = Record<string, unknown> & {
+  id: string;
+  email: string;
+  password_hash: string;
+  full_name: string;
+};
+
+type MembershipRow = Record<string, unknown> & {
+  role: Role;
+  active: boolean;
+};
 
 authRouter.get('/csrf', (req, res) => {
   req.session.csrfToken ??= randomBytes(32).toString('hex');
@@ -41,84 +41,76 @@ authRouter.get('/csrf', (req, res) => {
 
 authRouter.post('/login', limiter, requireCsrf, async (req, res, next) => {
   try {
-    const p = schema.safeParse(req.body);
-
-    if (!p.success) {
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
       return res.status(400).json({ error: 'Credenziali non valide' });
     }
 
-    const q = await pool.query<UserRow>(
-      'SELECT id,email,password_hash,full_name FROM users WHERE email=$1 AND disabled_at IS NULL',
-      [p.data.email.trim().toLowerCase()]
+    const userResult = await pool.query<LoginUserRow>(
+      'SELECT id, email, password_hash, full_name FROM users WHERE email = $1 AND disabled_at IS NULL',
+      [parsed.data.email.trim().toLowerCase()],
     );
-
-    const u = q.rows[0];
-
-    if (!u) {
+    const user = userResult.rows[0];
+    if (!user) {
       return res.status(401).json({ error: 'Email o password non corretti' });
     }
 
-    if (!(await bcrypt.compare(p.data.password, u.password_hash))) {
+    const passwordMatches = await bcrypt.compare(parsed.data.password, user.password_hash);
+    if (!passwordMatches) {
       return res.status(401).json({ error: 'Email o password non corretti' });
     }
 
-    const m = await pool.query<MembershipRow>(
-      'SELECT role,active FROM memberships WHERE user_id=$1',
-      [u.id]
+    const membershipResult = await pool.query<MembershipRow>(
+      'SELECT role, active FROM memberships WHERE user_id = $1',
+      [user.id],
     );
-
-    if (!m.rows[0]?.active) {
+    const membership = membershipResult.rows[0];
+    if (!membership?.active) {
       return res.status(403).json({ error: 'Account in attesa di attivazione' });
     }
 
-    await new Promise<void>((ok, fail) => {
-      req.session.regenerate(e => e ? fail(e) : ok());
+    await new Promise<void>((resolve, reject) => {
+      req.session.regenerate((error) => (error ? reject(error) : resolve()));
     });
-
-    req.session.userId = u.id;
+    req.session.userId = user.id;
     req.session.csrfToken = randomBytes(32).toString('hex');
 
     await pool.query(
-      'INSERT INTO audit_logs(actor_id,action,entity_type,entity_id) VALUES($1,$2,$3,$1)',
-      [u.id, 'auth.login', 'user']
+      'INSERT INTO audit_logs(actor_id, action, entity_type, entity_id) VALUES($1, $2, $3, $1)',
+      [user.id, 'auth.login', 'user'],
     );
 
-    res.json({
+    return res.json({
       user: {
-        id: u.id,
-        email: u.email,
-        fullName: u.full_name,
-        role: m.rows[0].role
-      }
+        id: user.id,
+        email: user.email,
+        fullName: user.full_name,
+        role: membership.role,
+      },
     });
-  } catch (e) {
-    next(e);
+  } catch (error) {
+    return next(error);
   }
 });
 
-authRouter.get('/me', requireAuth, (req, res) => {
-  res.json({ user: req.user });
-});
+authRouter.get('/me', requireAuth, (req, res) => res.json({ user: req.user }));
 
 authRouter.post('/logout', requireAuth, requireCsrf, async (req, res, next) => {
   try {
-    const id = req.session.userId;
-
-    await new Promise<void>((ok, fail) => {
-      req.session.destroy(e => e ? fail(e) : ok());
+    const userId = req.session.userId;
+    await new Promise<void>((resolve, reject) => {
+      req.session.destroy((error) => (error ? reject(error) : resolve()));
     });
-
     res.clearCookie(env.SESSION_COOKIE_NAME, { path: '/' });
 
-    if (id) {
+    if (userId) {
       await pool.query(
-        "INSERT INTO audit_logs(actor_id,action,entity_type,entity_id) VALUES($1,'auth.logout','user',$1)",
-        [id]
+        'INSERT INTO audit_logs(actor_id, action, entity_type, entity_id) VALUES($1, $2, $3, $1)',
+        [userId, 'auth.logout', 'user'],
       );
     }
-
-    res.status(204).end();
-  } catch (e) {
-    next(e);
+    return res.status(204).end();
+  } catch (error) {
+    return next(error);
   }
 });
